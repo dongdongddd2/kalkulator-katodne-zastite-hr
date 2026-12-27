@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kalkulator Katodne Zaštite i Žrtvenih Anoda MTO — Brodogradilišta Jadran (IMPA 67), Lučke Talpe, LNG Krk &amp; Plinovodi | CathPro</title>
+  <meta name="description" content="Inženjerski MTO kalkulator katodne zaštite za Jadransko more (visoki salinitet ~38 PSU, ρ = 20,5 Ω·cm): remont i novogradnja brodova u Rijeci/Splitu/Puli (IMPA 67), lučki čelični piloti i talpe (HRN EN 12496 / DNV-RP-B401), podmorski cjevovodi i ukopani plinovodi (HRN EN 12954 / ASTM B843).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/kalkulator-katodne-zastite-hr/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Kalkulator Katodne Zaštite i Žrtvenih Anoda MTO (IMPA 67 / HRN EN 12496 / DNV-RP-B401)",
+    "inLanguage": "hr",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.34rem, 2.4vw, 1.98rem); line-height: 1.26; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Uloga & Opis";
+      --label-3: "Dimenzije";
+      --label-4: "Jedinična Bruto Masa (kg)";
+      --label-5: "Kapacitet (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">IMPA 67 · HRN EN 12496 · DNV-RP-B401 · HRN EN 12954 · ASTM B843</span>
+          <span class="chip">Rijeka · Split · Pula · Ploče · LNG Krk · Jadransko More</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro tehničke poveznice">
+          <a href="https://dongdongddd2.github.io/">Svi CP Kalkulatori</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminijske Anode</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Cinkove Anode</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Magnezijeve Anode</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Pozdrav%20CathPro%2C%20molimo%20ponudu%20ljevaonice%20za%20zrtvene%20anode">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Kalkulator Katodne Zaštite i Žrtvenih Anoda MTO: Remont Brodova u Jadranu, Lučke Talpe, LNG Terminal &amp; Plinovodi</h1>
+      <p>Dvostruka inženjerska provjera (Faradayeva bilanca naboja + H.B. Dwight otpor rasprostiranja za Jadransko more saliniteta ~38 PSU, &rho; &approx; 20,5 &Omega;&middot;cm): dokovanje i novogradnja brodova u Rijeci, Splitu, Puli i Trogiru (IMPA 67), čelične obale i piloti luka Rijeka/Ploče/Krk (HRN EN 12496) te ukopani cjevovodi (ASTM B843 / HRN EN 12954).</p>
+      <div class="scope-banner">
+        <strong>Opseg DNV TAS0000505 Certifikata i Osnova Bruto Mase:</strong> DNV Certifikat o Tipskom Odobrenju <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">provjeri na DNV Approval Finder</a>) <strong>pokriva isključivo materijal žrtvene legure HYAL Al-Zn-In</strong> (<em>covers HYAL alloy material only</em>); konačna geometrija odljevka, čelična jezgra i ugradnja ocjenjuju se zasebno. Sve mase u MTO tablici izražavaju <strong>Kompletnu Jediničnu Bruto Masu Sklopa (kg)</strong> u sanducima od šperploče bez fumigacije (&le; 1 500 kg bruto/sanduk).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Tipični projekti na Jadranu i u Hrvatskoj">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="dok_rijeka" aria-pressed="true">
+          <strong>1. Remont Broda / Tankera — Rijeka, Split, Pula (IMPA 67)</strong>
+          <span>5 800 m² trup i balast · Jadransko more &rho; = 20,5 &Omega;&middot;cm · 5 god. · AL16-003</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="luka_krk" aria-pressed="false">
+          <strong>2. Lučki Piloti &amp; Talpe — Luka Rijeka / Ploče / LNG Krk</strong>
+          <span>6 400 m² čelik u moru · &rho; = 21,0 &Omega;&middot;cm · 30 god. · Stand-Off CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="jadran_subsea" aria-pressed="false">
+          <strong>3. Podmorski Plinovod 16&quot; u Sjevernom Jadranu (DNV-RP-F103)</strong>
+          <span>3 800 m² 3LPP cjevovod · 25 god. · Narukvičasta Bracelet CP-AB-16IN</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="plinovod" aria-pressed="false">
+          <strong>4. Podzemni Magistralni Plinovod / Vodovod (HRN EN 12954)</strong>
+          <span>1 600 m² čelik 3LPE · Tlo &rho; = 2 500 &Omega;&middot;cm · 20 god. · PKG-HP-32D5</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="hrForm" class="card" onsubmit="return false;">
+        <h2>1. Podaci o Konstrukciji i Elektrolitu</h2>
+        <fieldset>
+          <legend>Površina Čelika, Oštećenje Premaza i Otpornost</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="hrSku">CathPro Model Anode</label>
+              <select id="hrSku">
+                <option value="AL16-003" selected>AL16-003 — Brodski Trup i Balast HYAL IMPA 67 (17,8 kg bruto · 32,0 kAh)</option>
+                <option value="ZHS-42">ZHS-42 — Pomorska Cinkova Anoda ASTM B418 Tip I (19,72 kg bruto · 14,51 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 — Lučke Talpe i Piloti Stand-Off HYAL (121,0 kg bruto · 228,0 kAh)</option>
+                <option value="CP-AB-16IN">CP-AB-16IN — Podmorska Narukvičasta Anoda 16&quot; HYAL (96,0 kg bruto · 178,0 kAh)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — Magnezijeva Anoda 32 lb M1C s Backfillom (33,6 kg bruto · 15,95 kAh)</option>
+                <option value="MMO-RIB-12.7">MMO-RIB-12.7 — MMO Titanska Traka za Dno Spremnika 152m (7,8 kg bruto)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hrArea">Površina Čelika za Zaštitu A (m²)</label>
+              <input id="hrArea" type="number" min="10" max="200000" step="50" value="5800">
+            </div>
+            <div class="field">
+              <label for="hrFc">Srednji Faktor Premaza f_c (%)</label>
+              <input id="hrFc" type="number" min="0.5" max="100" step="0.5" value="20">
+            </div>
+            <div class="field">
+              <label for="hrJ">Gustoća Struje Golog Čelika (mA/m²)</label>
+              <input id="hrJ" type="number" min="10" max="260" step="1" value="85">
+              <small>Jadransko more 80-95 · Tlo 15-25 mA/m²</small>
+            </div>
+            <div class="field">
+              <label for="hrRho">Specifični Otpor &rho; (&Omega;&middot;cm)</label>
+              <input id="hrRho" type="number" min="18" max="25000" step="0.5" value="20.5">
+              <small>Jadran ~20,5 · Bočata ušća (Neretva) 60-200 · Tlo 800-4500</small>
+            </div>
+            <div class="field">
+              <label for="hrLife">Projektirani Vijek Trajanja (God.)</label>
+              <input id="hrLife" type="number" min="1" max="40" step="0.5" value="5">
+            </div>
+            <div class="field">
+              <label for="hrPort">Paritet Isporuci (CIF / FOB)</label>
+              <select id="hrPort">
+                <option value="CIF Luka Rijeka / Ploče / Split (Hrvatska)" selected>CIF Luka Rijeka / Ploče / Split</option>
+                <option value="CIF Luka Koper / Trst (Sjeverni Jadran)">CIF Luka Koper / Trst (Sjeverni Jadran)</option>
+                <option value="FOB Luka Qingdao, Kina">FOB Luka Qingdao, Kina</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="hrResH">
+        <h2 id="hrResH">2. Rezultati Proračuna i MTO Specifikacija Bruto Mase</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Potreban Broj Anoda</div>
+            <div class="kpi-val" id="hrk1V">—</div>
+            <div class="kpi-sub" id="hrk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Ukupna Bruto Masa Pošiljke</div>
+            <div class="kpi-val" id="hrk2V">—</div>
+            <div class="kpi-sub" id="hrk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Srednja Struja &amp; Naboj</div>
+            <div class="kpi-val" id="hrk3V">—</div>
+            <div class="kpi-sub" id="hrk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Dwight Otpor &amp; Struja</div>
+            <div class="kpi-val" id="hrk4V">—</div>
+            <div class="kpi-sub" id="hrk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="hrAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Zatražite Izravnu Ponudu Ljevaonice (1-Klik WhatsApp s MTO Popisom)</h3>
+          <p id="hrCtaTxt"></p>
+          <div class="btn-row">
+            <a id="hrWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Pozdrav" target="_blank" rel="noopener">WhatsApp Ponuda (+86 159 7878 1890)</a>
+            <a id="hrSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html" target="_blank" rel="noopener">Službeni Tehnički List</a>
+            <button type="button" id="hrCsvBtn" class="btn btn-outline">Preuzmi MTO (.CSV)</button>
+            <a id="hrMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Pošalji E-mail</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="hrCap" class="table-wrapper">
+          <table>
+            <caption id="hrCap">4. Katalog Anoda CathPro za Brodogradilišta, Luke, Offshore i Cjevovode (Jedinična Bruto Masa)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model SKU</th>
+                <th scope="col">Uloga &amp; Opis</th>
+                <th scope="col">Nominalne Dimenzije</th>
+                <th scope="col">Jedinična Bruto Masa</th>
+                <th scope="col">Kapacitet</th>
+              </tr>
+            </thead>
+            <tbody id="hrBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Izravna Ljevaonica za HYAL Aluminijske, Magnezijeve &amp; Cinkove Anode · Supplier MMO Anoda</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminijske Anode</a> ·
+        <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Cinkove Anode</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Magnezijeve Anode</a> ·
+        <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html">MMO Titanske Trake</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "AL16-003", "cat": "SHIP", "name": "Brodska Žrtvena Anoda od Aluminija HYAL Bez Kadmija za Trup i Balastne Tankove — Brodogradilišta Rijeka, Split, Pula & Trogir (IMPA 67)", "role": "Manufacturer (Izravna Ljevaonica)", "dims": "800 × 140 × 65 mm (čelici za zavarivanje)", "gross_kg": 17.8, "kah": 32.0, "L_m": 0.8, "r_m": 0.068, "dv": 0.25, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "ZHS-42", "cat": "SHIP", "name": "Pomorska Cinkova Žrtvena Anoda ASTM B418 Tip I (MIL-DTL-18001L) za Brodove, Jahte i Usisne Komore Morskih Rashladnih Sustava", "role": "Manufacturer (Izravna Ljevaonica)", "dims": "305 × 152 × 64 mm", "gross_kg": 19.72, "kah": 14.51, "L_m": 0.305, "r_m": 0.062, "dv": 0.2, "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"}, {"sku": "CP-AS-114", "cat": "PORT", "name": "Stand-Off HYAL Aluminijska Anoda za Lučke Čelične Talpe i Pilote (Luka Rijeka, Ploče, Zadar, LNG Krk — HRN EN 12496 / DNV-RP-B401)", "role": "Manufacturer (Izravna Ljevaonica)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AB-16IN", "cat": "SUBSEA", "name": "Podmorska Narukvičasta (Bracelet) HYAL Aluminijska Anoda 16\" za Plinovode u Jadranskom Moru (DNV-RP-F103)", "role": "Manufacturer (Izravna Ljevaonica)", "dims": "ID 406 mm × L 600 × t 52 mm", "gross_kg": 96.0, "kah": 178.0, "L_m": 0.6, "r_m": 0.255, "dv": 0.25, "url": "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html"}, {"sku": "PKG-HP-32D5", "cat": "SOIL", "name": "Predpakirana Magnezijeva Anoda Visokog Potencijala M1C 32 lb (-1,75 V CSE) za Podzemne Plinovode i Vodovode (ASTM B843 / HRN EN 12954)", "role": "Manufacturer (Izravna Ljevaonica)", "dims": "130 × 135 × 535 mm (u vreći s backfillom)", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"}, {"sku": "MMO-RIB-12.7", "cat": "ICCP", "name": "MMO Titanska Traka (12,7×0,6 mm × Kolut 152 m) za ICCP Katodnu Zaštitu Dna Spremnika Nafte API RP 651", "role": "Supplier (Dokumentirani Projektni Paket)", "dims": "12,7 × 0,6 mm × 152 m / kolut", "gross_kg": 7.8, "kah": 1330.0, "L_m": 152.0, "r_m": 0.004, "dv": 3.5, "url": "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html"}];
+    const PRESETS = {
+      dok_rijeka:    { sku: "AL16-003",   area: 5800, fc: 20,  j: 85, rho: 20.5, life: 5 },
+      luka_krk:      { sku: "CP-AS-114",  area: 6400, fc: 18,  j: 85, rho: 21.0, life: 30 },
+      jadran_subsea: { sku: "CP-AB-16IN", area: 3800, fc: 3.5, j: 75, rho: 20.5, life: 25 },
+      plinovod:      { sku: "PKG-HP-32D5",area: 1600, fc: 3.5, j: 18, rho: 2500, life: 20 }
+    };
+    let lastHr = null;
+
+    function recalcHr() {
+      const sku = document.getElementById("hrSku").value;
+      const A = Math.max(10, Number(document.getElementById("hrArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("hrFc").value) || 18) / 100));
+      const j = Math.max(5, Number(document.getElementById("hrJ").value) || 85);
+      const rho = Math.max(18, Number(document.getElementById("hrRho").value) || 20.5);
+      const yr = Math.max(0.5, Number(document.getElementById("hrLife").value) || 5);
+      const port = document.getElementById("hrPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const uf = m.cat === "SUBSEA" ? 0.80 : (m.cat === "ICCP" ? 1.0 : 0.85);
+      const iMean = (A * fc * j) / 1000;
+      const qKah = iMean * yr * 8.766;
+      const nMass = Math.ceil(qKah / (m.kah * uf));
+
+      const rhoM = rho / 100;
+      const rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1);
+      const iUnit = m.cat === "ICCP" ? 6.08 : (m.dv / Math.max(0.015, rDw));
+      const nDw = Math.ceil((iMean * 1.30) / Math.max(0.005, iUnit));
+      let nGov = Math.max(1, nMass, nDw);
+      if (m.cat === "SHIP" && nGov % 2 !== 0) nGov += 1;
+
+      const unitWord = m.sku.startsWith("MMO-RIB") ? "kolut" : "kom";
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("hrk1V").textContent = `${nGov.toLocaleString("hr-HR")} ${unitWord}`;
+      document.getElementById("hrk1S").textContent = nDw > nMass ? `Mjerodavna Dwight struja (${nDw} > ${nMass})` : `Mjerodavan Faradayev naboj (${nMass} >= ${nDw})`;
+      document.getElementById("hrk2V").textContent = `${totGross.toLocaleString("hr-HR", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("hrk2S").textContent = `Jedinica: ${m.gross_kg} kg bruto · ${crates} sanduka (<=1 500 kg)`;
+      document.getElementById("hrk3V").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("hrk3S").textContent = `${qKah.toFixed(1)} kAh tijekom ${yr} god.`;
+      document.getElementById("hrk4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("hrk4S").textContent = `${iUnit.toFixed(2)} A / ${unitWord}`;
+
+      document.getElementById("hrAudit").innerHTML =
+        `<strong>Inženjerska Provjera:</strong> Odabrani model <strong>${m.sku}</strong> (${m.name}) &mdash; ` +
+        `Jedinična bruto masa: <strong>${m.gross_kg} kg</strong>, ukupna bruto masa pošiljke: <strong>${totGross.toFixed(1)} kg</strong> u ${crates} sanduka od šperploče bez fumigacije.`;
+
+      document.getElementById("hrBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Pozdrav CathPro, molimo izravnu ponudu ljevaonice za MTO katodne zaštite (${A} m2 čelik, ρ=${rho} Ohm-cm, ${yr} god.): ${m.sku} (${m.name}) x ${nGov} ${unitWord} (Ukupna bruto masa: ${totGross.toFixed(1)} kg u ${crates} sanduka od šperploče bez fumigacije <= 1 500 kg). Isporuka: ${port}.`;
+      document.getElementById("hrCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("hrWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("hrSpecBtn").href = m.url;
+      document.getElementById("hrMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Upit za Ponudu Anoda Katodne Zastite - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastHr = { m, nGov, unitWord, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("hrSku").value = p.sku;
+        document.getElementById("hrArea").value = p.area;
+        document.getElementById("hrFc").value = p.fc;
+        document.getElementById("hrJ").value = p.j;
+        document.getElementById("hrRho").value = p.rho;
+        document.getElementById("hrLife").value = p.life;
+        recalcHr();
+      });
+    });
+
+    document.getElementById("hrForm").addEventListener("input", recalcHr);
+    document.getElementById("hrForm").addEventListener("change", recalcHr);
+    document.getElementById("hrCsvBtn").addEventListener("click", () => {
+      if (!lastHr) return;
+      const csv = [
+        "SKU,Opis,Kolicina,Jedinica,Jedinicna_Bruto_kg,Ukupna_Bruto_kg,Sanduka,Isporuka",
+        `${lastHr.m.sku},"${lastHr.m.name}",${lastHr.nGov},"${lastHr.unitWord}",${lastHr.m.gross_kg},${lastHr.totGross.toFixed(1)},${lastHr.crates},"${lastHr.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Katodna_Zastita_MTO_${lastHr.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcHr();
+  </script>
+</body>
+</html>
